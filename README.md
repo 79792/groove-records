@@ -6,8 +6,8 @@ An online vinyl record shop. It manages its own records and also shows trips fro
 | --- | --- | --- |
 | Name | Groove Records | Travel Planner |
 | Student ID | 79792 | 79823 |
-| Application | APP_URL | https://travel-planner.nazarsupertest.win:8443 |
-| Local and external data | APP_URL | https://travel-planner.nazarsupertest.win:8443/explore |
+| Application | https://groove-records-production.up.railway.app | https://travel-planner.nazarsupertest.win:8443 |
+| Local and external data | https://groove-records-production.up.railway.app | https://travel-planner.nazarsupertest.win:8443/explore |
 | Repository | https://github.com/79792/groove-records | https://github.com/vistula-team-project-79823-NazarKoldun/cross_api67_travel |
 
 ## Features
@@ -56,7 +56,7 @@ No login is needed. Both applications use the same JSON format:
 Returns all our records.
 
 ```bash
-curl APP_URL/api/public/records
+curl https://groove-records-production.up.railway.app/api/public/records
 ```
 
 ```json
@@ -65,8 +65,8 @@ curl APP_URL/api/public/records
     "id": "1",
     "name": "Kind of Blue",
     "description": "Miles Davis. Modal jazz recorded in 1959. 139.00 PLN",
-    "image_url": "APP_URL/records/1/cover.svg",
-    "url": "APP_URL/#record-1"
+    "image_url": "https://groove-records-production.up.railway.app/records/1/cover.svg",
+    "url": "https://groove-records-production.up.railway.app/#record-1"
   }
 ]
 ```
@@ -76,7 +76,7 @@ curl APP_URL/api/public/records
 Returns one record in the same format.
 
 ```bash
-curl APP_URL/api/public/records/1
+curl https://groove-records-production.up.railway.app/api/public/records/1
 ```
 
 A missing record returns `404`:
