@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section>
+  <h1>Our records</h1>
+  <p class="muted">Source: Groove Records, our own database</p>
+  <div class="grid">
+    {% for record in records %}
+    <article id="record-{{ record.id }}">
+      <img src="/records/{{ record.id }}/cover.svg" alt="">
+      <h2>{{ record.name }}</h2>
+      <p>{{ record.artist }}</p>
+      {% if record.description %}<p class="muted">{{ record.description }}</p>{% endif %}
+      <strong>{{ "%.2f"|format(record.price) }} PLN</strong>
+      <div class="actions">
+        <a href="/records/{{ record.id }}/edit">Edit</a>
+        <form method="post" action="/records/{{ record.id }}/delete" onsubmit="return confirm('Delete this record?')">
+          <button class="link">Delete</button>
+        </form>
+      </div>
+    </article>
+    {% else %}
+    <p>No records yet. Add the first one below.</p>
+    {% endfor %}
+  </div>
+  <details>
+    <summary>Add a record</summary>
+    <form class="editor" method="post" action="/records">
+      {% include "fields.html" %}
+      <button>Add record</button>
+    </form>
+  </details>
+</section>
+
+<section class="partner">
+  <h1>Partner trips</h1>
+  <p class="muted">Source: Travel Planner by Nazar Koldun, external REST API</p>
+  <div id="trips" aria-live="polite"><p>Loading trips...</p></div>
+</section>
+
+<script>
+  const box = document.getElementById("trips");
+  fetch("/partner-trips")
+    .then(response => response.ok ? response.text() : Promise.reject())
+    .then(html => box.innerHTML = html)
+    .catch(() => box.textContent = "Could not load partner trips.");
+</script>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% if trips is none %}
+<p class="notice">Travel Planner is not responding right now. Our own records work as usual.</p>
+{% elif not trips %}
+<p>Travel Planner has no public trips yet.</p>
+{% else %}
+<div class="grid">
+  {% for trip in trips %}
+  <article>
+    <span class="badge">Travel Planner</span>
+    {% if trip.image_url %}<img src="{{ trip.image_url }}" alt="">{% endif %}
+    <h2>{{ trip.name }}</h2>
+    {% if trip.description %}<p class="muted">{{ trip.description }}</p>{% endif %}
+    {% if trip.url %}<a href="{{ trip.url }}" target="_blank" rel="noopener">Open trip</a>{% endif %}
+  </article>
+  {% endfor %}
+</div>
+{% endif %}
